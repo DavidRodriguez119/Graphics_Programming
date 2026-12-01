@@ -14,6 +14,13 @@ function setup() {
 function draw() {
   background(0);
 
+  const gravity = createVector(0, 0.4);
+  ball.applyForce(gravity);
+  const friction = ball.velocity.copy();
+  friction.mult(-1);
+  friction.normalize();
+  friction.mult(0.01);
+  ball.applyForce(friction);
   ball.run();
 }
 ///////////////////////////////////////////////
@@ -40,6 +47,8 @@ class Ball {
   move(){
     this.velocity.add(this.acceleration);
     this.location.add(this.velocity);
+    this.acceleration.mult(0);
+    this.velocity.limit(5);
   }
 
   bounce(){
@@ -54,6 +63,13 @@ class Ball {
           this.velocity.y *= -1;
           this.location.y = height-this.size/2;
     }
+    else if (this.location.y < this.size/2) {
+          this.velocity.y *= -1;
+          this.location.y = this.size/2;
+    }
   }
 
+  applyForce(force){
+    this.acceleration.add(force);
+  };
 }
