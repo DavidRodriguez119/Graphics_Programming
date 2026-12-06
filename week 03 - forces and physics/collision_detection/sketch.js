@@ -15,7 +15,10 @@ function draw() {
   background(0);
 
   var gravity = createVector(0, 0.1);
-
+  
+  var square = new Square(300, 300, 100);
+  square.run();
+  
   for (let i = balls.length - 1; i >= 0; i--) {
     var friction = balls[i].velocity.copy();
     friction.mult(-1);
@@ -25,6 +28,15 @@ function draw() {
     balls[i].applyForce(friction);
     balls[i].applyForce(gravity);
     balls[i].run();
+
+    //collision detection with square
+    if(balls[i].location.x + balls[i].size/2 > square.location.x &&
+       balls[i].location.x - balls[i].size/2 < square.location.x + square.size &&
+       balls[i].location.y + balls[i].size/2 > square.location.y &&
+       balls[i].location.y - balls[i].size/2 < square.location.y + square.size) {
+      // Handle collision (e.g., bounce off the square)
+      balls[i].color = color(255, 0, 0); // Change color on collision
+    }
 
     if (balls[i].age <= 0) {
       balls.splice(i, 1);
@@ -88,3 +100,22 @@ class Ball {
     this.acceleration.add(force);
   }
 }
+
+class Square {
+
+  constructor (locationX, locationY, size){
+    this.location = createVector(locationX, locationY);
+    this.size = size;
+  }
+
+  run() {
+    this.draw();
+  }
+
+  draw(){
+    noStroke();
+    fill(255, 0, 0, 100);
+    rect(this.location.x, this.location.y, this.size, this.size);
+  }
+    
+};
