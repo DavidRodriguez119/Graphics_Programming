@@ -27,9 +27,11 @@ var constraint2;
 
 var poly3;
 var constraint3;
+
+var canvas;
 ////////////////////////////////////////////////////////////////
 function setup() {
-  createCanvas(900, 600);
+  canvas = createCanvas(900, 600);
 
   // create an engine
   engine = Engine.create();
@@ -66,10 +68,18 @@ function setup() {
   });
   World.add(engine.world, [poly3, constraint3]);
 
-
   // ground
   ground = Bodies.rectangle(width/2, height-10, 900, 10, {isStatic: true});
   World.add(engine.world, [ground]);
+
+  // mouse constraint
+  var mouse = Mouse.create(canvas.elt);
+  var mouseParams = {
+    mouse: mouse   
+  };
+  var mouseConstraint = MouseConstraint.create(engine, mouseParams);
+  mouseConstraint.mouse.pixelRatio = pixelDensity();
+  World.add(engine.world, mouseConstraint);
 }
 /////////////////////////////////////////////////////////////
 function draw() {
