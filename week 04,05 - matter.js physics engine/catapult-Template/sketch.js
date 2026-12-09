@@ -37,19 +37,38 @@ function draw() {
 }
 /////////////////////////////////////////////////////////////
 function setupCatapult(){
-  // your code here
+  // Draw a white rectangle for the catapult base
+  catapult = Bodies.rectangle(width/2, 500, 650, 20);
+  catapultSpacer = Bodies.rectangle(80, 545, 20, 55, {isStatic: true});
+
+  //constraint to hold the catapult in place
+  constraint = Constraint.create({
+    pointA: { x: width/2, y: 500 },
+    bodyB: catapult,
+    pointB: { x: 0, y: 0 },
+    stiffness: 1
+  })
+
+  World.add(engine.world, [catapult, constraint, catapultSpacer]);
 }
 /////////////////////////////////////////////////////////////
 function drawCatapult(){
-  // your code here
+  fill(255);
+  drawVertices(catapult.vertices);
+  fill(255, 0, 0);
+  drawVertices(catapultSpacer.vertices);
 }
 /////////////////////////////////////////////////////////////
 function setupBalls(){
-  // your code here
+  ball1 = Bodies.circle(100, 450, 20);
+  ball2 = Bodies.circle(650, 100, 60);
+  World.add(engine.world, [ball1, ball2]);
 }
 /////////////////////////////////////////////////////////////
 function drawBalls(){
-  // your code here
+  fill(0, 0, 255);
+  drawVertices(ball1.vertices);
+  drawVertices(ball2.vertices);
 }
 /////////////////////////////////////////////////////////////
 function setupGround(){
