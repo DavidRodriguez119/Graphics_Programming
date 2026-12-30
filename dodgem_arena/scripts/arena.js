@@ -76,7 +76,6 @@ class Arena {
 
     drawBoundaries(){
         push();
-        rectMode(CENTER);
         fill(255);
         for (let i = 0; i < this.barriers.length; i++) {
             drawVertices(this.barriers[i].vertices);            
