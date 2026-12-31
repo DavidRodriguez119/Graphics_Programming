@@ -12,6 +12,14 @@ class Arena {
         this.columns = [];
 
         this.createBoundaries();
+
+        //define the start zone as the 15% of the playable area
+        this.startZoneWidth = (this.width - 2 * this.barrierThickness) * 0.20
+        this.startZone = {x: this.startingX + this.barrierThickness,
+                          y: this.startingY + this.barrierThickness,
+                          w: this.startZoneWidth,
+                          h: this.height - 2 * barrierThickness
+        }
     };
 
     createBoundaries(){
@@ -75,6 +83,7 @@ class Arena {
     };
 
     drawBoundaries(){
+        //draw the barries and columns that limit the play area
         push();
         fill(255);
         for (let i = 0; i < this.barriers.length; i++) {
@@ -84,6 +93,26 @@ class Arena {
             drawVertices(this.columns[i].vertices);            
         };
         pop();
+
+        //draw the start zone
+        push();
+        fill(125, 76, 80);
+        rectMode(CORNER);
+        rect(this.startZone.x, this.startZone.y, this.startZone.w, this.startZone.h);
+        pop();
+
+        //draw the start zone label
+        push();
+        translate(this.startZone.w/2 + this.startZone.x, this.startZone.h/2 + this.startZone.y)
+        rotate(HALF_PI)
+        textAlign(CENTER, CENTER);
+        text("START ZONE", 0, 0);
+        pop();
+    };
+
+    //identify if the mouse is inside the start zone
+    isInsideStartZone(){
+        
     };
 };
 /////////////////////////////////////////////////////////
