@@ -11,6 +11,8 @@ var arena;
 function setup() {
     createCanvas(1400, 700);
     engine = Engine.create();
+    engine.world.gravity.y = 0;
+
     arena = new Arena(engine.world, 0, 0)
 }
  
@@ -18,7 +20,7 @@ function draw() {
     background(0);
     Engine.update(engine);
 
-    arena.drawBoundaries();
+    arena.draw();
 }
 
 function drawVertices(vertices){
@@ -27,4 +29,12 @@ function drawVertices(vertices){
         vertex(vertices[i].x, vertices[i].y);
     };
     endShape(CLOSE);
+};
+
+function mousePressed(){
+    if(arena.isInsideStartZone(mouseX, mouseY, 15)){
+        console.log(true);
+    } else {
+        console.log(false);
+    };    
 };
