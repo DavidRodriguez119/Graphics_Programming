@@ -6,19 +6,19 @@ var Engine = Matter.Engine,
     Bodies = Matter.Bodies;
 
 var engine;
-var box1;
-var ground;
+var arena;
 
 function setup() {
     createCanvas(1400, 700);
     engine = Engine.create();
-
+    arena = new Arena(engine.world, 0, 0)
 }
  
 function draw() {
     background(0);
     Engine.update(engine);
 
+    arena.drawBoundaries();
 }
 
 function drawVertices(vertices){
